@@ -1,0 +1,20 @@
+title: ModelVisor
+description: Physical site models from a terrain, and missing parts of scanned ornaments rebuilt from a similar intact piece, ready to print or cast.
+version: 1.1.0
+theme_key: modelvisor-docs-theme
+markdown: kramdown
+kramdown:
+  auto_ids: true
+exclude:
+  - README.md
+nav:
+  - title: Overview
+    url: /
+  - title: Getting started
+    url: /getting-started.html
+  - title: Site Model
+    url: /site-model.html
+  - title: Restore Missing Part
+    url: /restore.html
+  - title: Reference
+    url: /reference.html

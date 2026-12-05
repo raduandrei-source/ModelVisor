@@ -1,0 +1,16 @@
+---
+layout: page
+title: Getting started
+---
+
+<h2 id="install">Install</h2>
+
+<ol><li>Download <code>modelvisor-1.1.0.zip</code>.</li><li>In Blender: <i>Edit › Preferences › Add-ons</i>, the arrow at the top right, <i>Install from Disk…</i>, pick the zip, and enable <b>ModelVisor</b>.</li><li>Open the sidebar of the 3D Viewport (<kbd>N</kbd>) and the <b>ModelVisor</b> tab.</li></ol><p>Blender 4.1 or newer. Tested on 4.1, 4.3, 4.4, 4.5, 5.0, 5.1, 5.2 and 5.3. This guide is part of the add-on: the <b>?</b> buttons in the panel open it at the step you are on, without internet.</p>
+
+<h2 id="start-site">First site model in four steps</h2>
+
+<ol><li>Import the terrain (<i>File › Import</i>: OBJ, PLY, STL, glTF, or a mesh made from a DEM). It has to be an open surface in real metres, with one outer edge: a scan of the ground, not a closed block.</li><li>Switch the panel to <b>Site Model</b> and select the terrain.</li><li>Set <b>Size (mm)</b>, the longest side of the model, and the board <b>Thickness (mm)</b> of the card, cork or plywood you will cut.</li><li>Press <b>Auto-Run All Steps</b>. ModelVisor makes the scaled copy, a box around it, the closed block and the boards. Then press <b>Export to DXF</b> and send the file to the laser cutter or CNC.</li></ol><figure><img loading="lazy" src="img/view-site-boards.webp" alt="A hill site cut into stacked contour boards" style="width:100%;max-width:640px"><figcaption>A 220 m hill site at 300 mm, in 3 mm boards: what Auto-Run makes from a terrain mesh.</figcaption></figure><p>On the 9 000-face terrain of these pictures Auto-Run took about 15 seconds. The bar under each step shows its stage, and <kbd>Esc</kbd> stops it.</p>
+
+<h2 id="start">First restored piece in four steps</h2>
+
+<ol><li>Import both scans (<i>File › Import</i>: OBJ, PLY, STL, glTF). They can be anywhere and in any orientation; the scale must be real (two castings from one mould have the same size).</li><li>Switch the panel to <b>Restore Part</b>. Pick the scan with the missing part as <b>Damaged</b> and the intact one as <b>Donor</b>. If the donor is the other console of a pair, tick <b>Donor May Be Mirrored</b>.</li><li>Press <b>Align &amp; Compare</b>. After some seconds the donor appears in place, grey and transparent, and the missing part pink. Read the match: <i>good</i> means you can go on.</li><li>Press <b>Build Piece</b>, look at the piece and the numbers, and press <b>Accept</b>. The piece is now <code>MV Piece</code>: select it and use <b>Export</b>.</li></ol><p>For a scan of 20 000 faces this takes under a minute. For a million faces count a few minutes; the bar shows the stage, and <b>Stop</b> (or <kbd>Esc</kbd>) ends it within a few seconds. Blender stays usable meanwhile.</p>
