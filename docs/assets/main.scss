@@ -123,6 +123,17 @@ figure.hero figcaption { max-width: none; }
   .content { margin-left: 0; padding: 26px 16px 90px; }
   html { scroll-padding-top: 64px; }
 }
+/* ── title row: the sun and moon buttons on its right ── */
+.doc-head { display: flex; align-items: flex-start; gap: 16px; }
+.doc-head h1 { flex: 1; min-width: 0; }
+.themes { display: flex; gap: 4px; margin-top: 6px; flex: none; }
+.theme-set { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1.5px solid var(--rule); border-radius: 3px; }
+.theme-set svg { width: 20px; height: 20px; }
+.theme-set:hover { color: var(--accent); border-color: var(--accent); }
+.theme-set[aria-pressed="true"] { color: var(--pink); border-color: var(--pink); }
+@media (max-width: 899px) { .theme-set { width: 44px; height: 44px; } .themes { margin-top: 2px; } }
+
 /* ── ModelVisor content: pictures side by side, badges, definition lists ── */
 .tagline { margin: -10px 0 26px; color: var(--muted); font: 500 0.9rem var(--f-mono); letter-spacing: 0.04em; }
 p.lead { font-size: 1.12rem; }

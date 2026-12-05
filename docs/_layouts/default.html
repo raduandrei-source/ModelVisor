@@ -24,10 +24,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <a class="mbar-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <button class="icon-btn theme-btn" type="button" aria-label="Switch theme">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-    </button>
   </header>
 
   <aside class="side" id="side" aria-label="Guide contents">
@@ -54,20 +50,19 @@
         {%- endfor %}
         </ul>
       </nav>
-      <div class="side-foot">
-        <button class="theme-btn wide" type="button" aria-label="Switch theme">
-          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-          <span class="theme-txt">Light theme</span>
-        </button>
-      </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
 
   <main class="content">
     <article class="doc">
-      {%- unless page.hide_title %}<h1>{{ page.title }}</h1>{% endunless %}
+      <div class="doc-head">
+        {%- unless page.hide_title %}<h1>{{ page.title }}</h1>{% endunless %}
+        <div class="themes" role="group" aria-label="Theme">
+          <button class="theme-set" type="button" data-set="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+          <button class="theme-set" type="button" data-set="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+        </div>
+      </div>
       {{ content }}
     </article>
   </main>
@@ -78,16 +73,14 @@
   (function () {
     var d = document.documentElement;
     function sync() {
-      var dark = d.getAttribute("data-theme") === "dark";
-      document.querySelectorAll(".theme-btn").forEach(function (b) {
-        b.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme");
-        b.title = b.getAttribute("aria-label");
+      var cur = d.getAttribute("data-theme");
+      document.querySelectorAll(".theme-set").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set") === cur ? "true" : "false");
       });
-      document.querySelectorAll(".theme-txt").forEach(function (s) { s.textContent = dark ? "Light theme" : "Dark theme"; });
     }
-    document.querySelectorAll(".theme-btn").forEach(function (b) {
+    document.querySelectorAll(".theme-set").forEach(function (b) {
       b.addEventListener("click", function () {
-        var next = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        var next = b.getAttribute("data-set");
         d.setAttribute("data-theme", next);
         try { localStorage.setItem("{{ site.theme_key }}", next); } catch (e) {}
         sync();
